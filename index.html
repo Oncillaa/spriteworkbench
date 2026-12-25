@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10151e">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="A private, browser-native PNG spritesheet slicer. Build loops and export PNG or JSON, all offline.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; manifest-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none';">
+  <title>SpriteWorkbench · Oncilla Lab</title>
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <svg class="symbol-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5v14m6-14v14"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14m-7-7v14"/></symbol>
+    <symbol id="i-fit" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v12m-5-5 5 5 5-5M4 17v4h16v-4"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol>
+  </svg>
+
+  <header class="mast">
+    <div class="mast-inner">
+      <div class="brand">
+        <svg class="brand-sign" viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M4 11h7V4h11v7h7v7h7v11h-7v7H18v-7h-7v-7H4z" fill="#141e2e" stroke="#7199d4" stroke-width="1.5"/>
+          <path d="M13 13h7v7h-7zM20 20h7v7h-7z" fill="#78a9e8"/>
+          <path d="M20 13h7v7h-7zM13 20h7v7h-7z" fill="#2b4a75"/>
+        </svg>
+        <span><b>SpriteWorkbench</b><small>ONCILLA LAB / 01</small></span>
+      </div>
+      <span class="local-status"><svg class="icon"><use href="#i-lock"></use></svg> <span data-ru="Файлы остаются на устройстве">Files stay on this device</span></span>
+      <div class="mast-actions">
+        <button id="lang-button" class="button lang-button" type="button" aria-label="Switch to Russian" lang="ru">RU</button>
+        <button id="demo-button" class="button secondary" type="button"><span data-ru="Демо">Load demo</span></button>
+        <button id="open-button" class="button primary" type="button"><svg class="icon"><use href="#i-upload"></use></svg> <span data-ru="Открыть PNG">Open PNG</span></button>
+        <input id="file-input" type="file" accept=".png,image/png" hidden>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="intro" aria-labelledby="title">
+      <div>
+        <p class="eyebrow"><span class="signal" aria-hidden="true"></span> <span data-ru="МАСТЕРСКАЯ СПРАЙТОВ">FRAME PROCESSING STATION</span></p>
+        <h1 id="title"><span data-ru="Собери">Build the</span> <em data-ru="цикл.">loop.</em></h1>
+        <p class="tagline"><span data-ru="Нарежь спрайты, расставь кадры и посмотри, как они двигаются.">Slice a sprite sheet, line up the frames, and see them in motion.</span></p>
+      </div>
+      <div class="source-box">
+        <span class="small-caps"><span data-ru="ОТКРЫТЫЙ ФАЙЛ">ACTIVE SOURCE</span></span>
+        <output id="source-name">Aster-08.demo.png</output>
+        <small id="source-size">212 × 108 px · Original demo</small>
+      </div>
+    </section>
+
+    <div id="import-note" role="status" class="notice" hidden></div>
+
+    <div class="toolbench">
+      <section class="panel sheet-panel" aria-labelledby="sheet-title">
+        <div class="panel-heading">
+          <div class="title-line"><span class="section-number">01</span><h2 id="sheet-title"><span data-ru="Лист спрайтов">Sprite sheet</span></h2></div>
+          <div class="toolbar" aria-label="Canvas zoom" data-aria-ru="Масштаб листа">
+            <button type="button" class="icon-button" id="zoom-out" title="Zoom out" data-title-ru="Уменьшить" aria-label="Zoom out" data-aria-ru="Уменьшить"><svg class="icon"><use href="#i-minus"></use></svg></button>
+            <output id="zoom-level" aria-label="Zoom" data-aria-ru="Масштаб">100%</output>
+            <button type="button" class="icon-button" id="zoom-in" title="Zoom in" data-title-ru="Увеличить" aria-label="Zoom in" data-aria-ru="Увеличить"><svg class="icon"><use href="#i-plus"></use></svg></button>
+            <button type="button" class="icon-button fit-button" id="zoom-fit" title="Fit sheet" data-title-ru="Уместить лист" aria-label="Fit sheet" data-aria-ru="Уместить лист"><svg class="icon"><use href="#i-fit"></use></svg></button>
+          </div>
+        </div>
+        <div id="sheet-viewport" class="sheet-viewport" tabindex="0" role="region" aria-label="Sprite sheet canvas" data-aria-ru="Область листа спрайтов" aria-describedby="canvas-help">
+          <div id="sheet-space" class="sheet-space">
+            <div id="sheet-interactive" class="sheet-interactive">
+              <canvas id="source-canvas" aria-hidden="true"></canvas>
+              <canvas id="overlay-canvas" aria-hidden="true"></canvas>
+            </div>
+          </div>
+        </div>
+        <div class="sheet-foot">
+          <p id="canvas-help"><span data-ru="Клик для выбора. На клавиатуре: стрелки и Enter.">Click to select. With the sheet focused, use arrow keys and Enter.</span></p>
+          <output id="sheet-geometry" class="mono">0 cells</output>
+        </div>
+        <div id="drag-message" class="drop-message" aria-hidden="true"><span data-ru="Перетащи сюда PNG">Drop a PNG to open it</span></div>
+      </section>
+
+      <section class="panel slice-panel" aria-labelledby="slice-title">
+        <div class="panel-heading">
+          <div class="title-line"><span class="section-number">02</span><h2 id="slice-title"><span data-ru="Настройка сетки">Grid slicing</span></h2></div>
+          <span class="small-caps unit"><span data-ru="ПИКСЕЛИ">PIXELS</span></span>
+        </div>
+        <form id="grid-form">
+          <fieldset>
+            <legend><span data-ru="Размер кадра">Frame size</span></legend>
+            <label><span data-ru="Ширина">Width</span> <input name="width" type="number" inputmode="numeric" min="1" max="4096" step="1" required></label>
+            <label><span data-ru="Высота">Height</span> <input name="height" type="number" inputmode="numeric" min="1" max="4096" step="1" required></label>
+          </fieldset>
+          <fieldset>
+            <legend><span data-ru="Отступ от края">Offset</span></legend>
+            <label><span data-ru="Слева">Left</span> <input name="offsetX" type="number" inputmode="numeric" min="0" max="4095" step="1" required></label>
+            <label><span data-ru="Сверху">Top</span> <input name="offsetY" type="number" inputmode="numeric" min="0" max="4095" step="1" required></label>
+          </fieldset>
+          <fieldset>
+            <legend><span data-ru="Между кадрами">Between frames</span></legend>
+            <label><span data-ru="По горизонтали">Horizontal</span> <input name="gapX" type="number" inputmode="numeric" min="0" max="4095" step="1" required></label>
+            <label><span data-ru="По вертикали">Vertical</span> <input name="gapY" type="number" inputmode="numeric" min="0" max="4095" step="1" required></label>
+          </fieldset>
+          <button type="submit" class="button grid-apply"><span data-ru="Применить сетку">Apply grid</span></button>
+          <p id="grid-note" class="form-note" role="status">Only complete cells become frames.</p>
+        </form>
+      </section>
+
+      <section class="panel sequence-panel" aria-labelledby="sequence-title">
+        <div class="panel-heading">
+          <div class="title-line">
+            <span class="section-number">03</span><h2 id="sequence-title"><span data-ru="Кадры">Sequence</span></h2>
+            <output id="sequence-count" class="count-pill">0</output>
+          </div>
+          <div class="sequence-actions">
+            <button id="select-all" class="button quiet" type="button"><span data-ru="Выбрать все">Select all</span></button>
+            <button id="clear" class="button quiet" type="button"><span data-ru="Очистить">Clear</span></button>
+          </div>
+        </div>
+        <div class="sequence-body">
+          <div id="sequence-strip" class="sequence-strip" aria-label="Selected frames" data-aria-ru="Выбранные кадры"></div>
+          <div class="sequence-foot">
+            <p id="sequence-note" role="status">Drag thumbnails, or use the arrows to reorder.</p>
+            <div class="frame-controls" aria-label="Current frame ordering" data-aria-ru="Порядок текущего кадра">
+              <button id="move-left" class="icon-button reorder" type="button" aria-label="Move current frame earlier" data-aria-ru="Сдвинуть кадр раньше" title="Move current frame earlier" data-title-ru="Сдвинуть кадр раньше"><svg class="icon"><use href="#i-left"></use></svg></button>
+              <button id="move-right" class="icon-button reorder" type="button" aria-label="Move current frame later" data-aria-ru="Сдвинуть кадр позже" title="Move current frame later" data-title-ru="Сдвинуть кадр позже"><svg class="icon"><use href="#i-right"></use></svg></button>
+              <button id="remove-frame" class="icon-button reorder" type="button" aria-label="Remove current frame" data-aria-ru="Убрать текущий кадр" title="Remove current frame" data-title-ru="Убрать текущий кадр"><svg class="icon"><use href="#i-close"></use></svg></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel animation-panel" aria-labelledby="animation-title">
+        <div class="panel-heading">
+          <div class="title-line"><span class="section-number">04</span><h2 id="animation-title"><span data-ru="Анимация">Animation</span></h2></div>
+          <output class="mono small-caps" id="frame-counter">—</output>
+        </div>
+        <div id="animation-stage" class="animation-stage checks">
+          <canvas id="animation-canvas" role="img" aria-label="Animation preview" data-aria-ru="Предпросмотр анимации"></canvas>
+          <p id="empty-animation"><span data-ru="Выбери кадры для просмотра.">Select frames to preview.</span></p>
+        </div>
+        <div class="animation-controls">
+          <button type="button" class="icon-button" id="prev" title="Previous frame" data-title-ru="Предыдущий кадр" aria-label="Previous frame" data-aria-ru="Предыдущий кадр"><svg class="icon"><use href="#i-left"></use></svg></button>
+          <button type="button" class="icon-button play-button" id="play" title="Play" aria-label="Play"><svg class="icon"><use id="play-icon" href="#i-play"></use></svg></button>
+          <button type="button" class="icon-button" id="next" title="Next frame" data-title-ru="Следующий кадр" aria-label="Next frame" data-aria-ru="Следующий кадр"><svg class="icon"><use href="#i-right"></use></svg></button>
+          <label for="fps" class="fps-wrap">FPS <input id="fps" type="number" min="1" max="30" step="1" value="8" inputmode="numeric"></label>
+        </div>
+      </section>
+    </div>
+
+    <section class="export-bar" aria-labelledby="export-title">
+      <div><h2 id="export-title"><span data-ru="Экспорт">Export</span></h2><p id="export-note" role="status">Source coordinates and transparent PNGs.</p></div>
+      <div class="export-actions">
+        <button class="button secondary" id="export-json" type="button"><svg class="icon"><use href="#i-download"></use></svg> <span data-ru="Кадры JSON">Frame JSON</span></button>
+        <button class="button secondary" id="export-frame" type="button"><svg class="icon"><use href="#i-download"></use></svg> <span data-ru="Текущий PNG">Current PNG</span></button>
+        <button class="button secondary" id="export-contact" type="button"><svg class="icon"><use href="#i-download"></use></svg> <span data-ru="Лист PNG">Contact sheet</span></button>
+      </div>
+    </section>
+    <footer class="footer"><span>ONCILLA LAB<span class="footer-dot">/</span>SPRITEWORKBENCH</span><span><span data-ru="Без аккаунта. Без отправки файлов.">No account. No uploads.</span></span></footer>
+    <noscript><p class="notice error">SpriteWorkbench needs JavaScript to process PNG files locally.</p></noscript>
+  </main>
+</body>
+</html>
