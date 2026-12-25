@@ -1,5 +1,7 @@
 # SpriteWorkbench
 
+**[Open the app online →](https://oncillaa.github.io/apps/spriteworkbench/)** · [Downloads](https://github.com/Oncillaa/spriteworkbench/releases)
+
 [Русский README](README.ru.md) · [MIT license](LICENSE)
 
 ![SpriteWorkbench — Build the loop](assets/cover.svg)

@@ -3,7 +3,7 @@
 // Scope is tied to this directory; never cache uploads, Blob URLs, downloads, or other apps.
 const root = new URL(self.registration.scope);
 const cachePrefix = `spriteworkbench / ${root.href} / `;
-const cacheName = `${cachePrefix}v1`;
+const cacheName = `${cachePrefix}v2`;
 const urls = new Set([
   'index.html', 'style.css', 'app.mjs', 'core.mjs', 'demo.mjs', 'locale.mjs',
   'manifest.webmanifest', 'assets/icon.svg', 'assets/install-192.png', 'assets/install-512.png',

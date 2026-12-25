@@ -224,3 +224,10 @@ input[type=number] {
   html[lang=ru] .mast-actions #open-button .icon { display: none; }
 }
 .sheet-space { position: relative; }
+
+/* Narrow screens: keep the brand and controls readable instead of forcing a
+   320 px viewport to scale wider than the device. */
+@media (max-width: 360px) {
+  .mast-inner { flex-wrap: wrap; padding-block: 9px; gap: 7px; }
+  .mast-actions { width: 100%; justify-content: flex-end; flex-wrap: wrap; }
+}
