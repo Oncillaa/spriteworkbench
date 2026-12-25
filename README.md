@@ -1,10 +1,11 @@
+![SpriteWorkbench — Oncilla Digital Archive, illustrative cover](docs/brand/cover.jpg)
+
 # SpriteWorkbench
 
 **[Open the app online →](https://oncillaa.github.io/apps/spriteworkbench/)** · [Downloads](https://github.com/Oncillaa/spriteworkbench/releases) · [All 15 portable tools](https://github.com/Oncillaa/oncilla-offline-studio/releases/tag/v1.1.0)
 
 [Русский README](README.ru.md) · [MIT license](LICENSE)
 
-![SpriteWorkbench — Build the loop](assets/cover.svg)
 
 **Make an animation from a PNG spritesheet, without opening a game engine.** Choose a local PNG, slice it using pixel dimensions and spacings, order the frames, and preview the loop. The original Aster-08 example is ready on first launch.
 

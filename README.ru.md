@@ -1,10 +1,11 @@
+![SpriteWorkbench — Oncilla Digital Archive, illustrative cover](docs/brand/cover.jpg)
+
 # SpriteWorkbench
 
 **[Открыть приложение онлайн →](https://oncillaa.github.io/apps/spriteworkbench/)** · [Скачать](https://github.com/Oncillaa/spriteworkbench/releases) · [Все 15 без установки](https://github.com/Oncillaa/oncilla-offline-studio/releases/tag/v1.1.0)
 
 [English README](README.md) · [Лицензия MIT](LICENSE)
 
-![SpriteWorkbench, мастерская спрайтов Oncilla Lab](assets/cover.svg)
 
 Из PNG-листа в готовый цикл без запуска игрового движка. Нарежь спрайты по сетке, расставь кадры, проверь движение и сохрани нужные кадры. Для первого прогона уже открыт пример Aster-08.
 
