@@ -1,6 +1,6 @@
 # SpriteWorkbench
 
-**[Открыть приложение онлайн →](https://oncillaa.github.io/apps/spriteworkbench/)** · [Скачать](https://github.com/Oncillaa/spriteworkbench/releases)
+**[Открыть приложение онлайн →](https://oncillaa.github.io/apps/spriteworkbench/)** · [Скачать](https://github.com/Oncillaa/spriteworkbench/releases) · [Все 15 без установки](https://github.com/Oncillaa/oncilla-offline-studio/releases/tag/v1.1.0)
 
 [English README](README.md) · [Лицензия MIT](LICENSE)
 
