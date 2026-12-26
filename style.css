@@ -1,16 +1,16 @@
 :root {
   color-scheme: dark;
-  --bg: #0c0f15;
-  --surface: #131821;
-  --panel-head: #151b26;
+  --bg: #0a1119;
+  --surface: #0f1923;
+  --panel-head: #162632;
   --black: #0a0d13;
-  --line: #2a3445;
-  --line-soft: #222b3a;
-  --text: #edf2fb;
-  --muted: #9faec2;
-  --subtle: #7e90aa;
-  --blue: #94beff;
-  --cyan: #a4d8ff;
+  --line: #344d59;
+  --line-soft: #233742;
+  --text: #edf4f5;
+  --muted: #bbcbd1;
+  --subtle: #94a9b5;
+  --blue: #a4d6e0;
+  --cyan: #79b7d1;
   --solid: #9bc0f4;
   --mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
   --sans: Inter, 'Segoe UI', system-ui, -apple-system, sans-serif;
@@ -230,4 +230,39 @@ input[type=number] {
 @media (max-width: 360px) {
   .mast-inner { flex-wrap: wrap; padding-block: 9px; gap: 7px; }
   .mast-actions { width: 100%; justify-content: flex-end; flex-wrap: wrap; }
+}
+
+/* ONCILLA / Night Lab. Keep both layers in the viewport during scroll. */
+@media screen {
+  html { isolation: isolate; background: #0a1119; }
+  body { background: transparent; }
+  html::before, html::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -2;
+  }
+  html::before {
+    background:
+      linear-gradient(90deg, rgba(7, 13, 21, .87), rgba(7, 13, 21, .44)),
+      linear-gradient(0deg, rgba(5, 11, 18, .64), rgba(7, 13, 21, .03) 80%),
+      url("assets/rainline-hero.jpg") center / cover no-repeat;
+  }
+  html::after {
+    z-index: -1;
+    opacity: .94;
+    background: url("assets/rainline-loop.webp") center / 360px 240px repeat;
+  }
+  .mast {
+    background: rgba(9, 17, 26, .91);
+    border-color: rgba(158, 194, 212, .24);
+  }
+  .brand, .maker { color: #edf4f5; }
+  .brand small, .eyebrow { color: #a4d6e0; letter-spacing: .11em; }
+  .brand b, .brand strong, .brand h1 { letter-spacing: -.035em; }
+  :focus-visible { outline: 2px solid #d5faff; outline-offset: 3px; }
+}
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  html::after { display: none; }
 }

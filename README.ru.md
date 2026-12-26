@@ -1,4 +1,4 @@
-![SpriteWorkbench — Oncilla Digital Archive, illustrative cover](docs/brand/cover.jpg)
+![SpriteWorkbench · ONCILLA Night Lab](docs/brand/cover.jpg)
 
 # SpriteWorkbench
 

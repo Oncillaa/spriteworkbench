@@ -8,6 +8,8 @@ if (!/^\/(?:[a-zA-Z0-9_-]+\/)*$/.test(base)) throw new Error('BASE_PATH must sta
 const assets = new Map([
   ['index.html', 'text/html; charset=utf-8'],
   ['style.css', 'text/css; charset=utf-8'],
+  ['assets/rainline-hero.jpg', 'image/jpeg; charset=utf-8'],
+  ['assets/rainline-loop.webp', 'image/webp; charset=utf-8'],
   ...['app.mjs', 'core.mjs', 'demo.mjs', 'locale.mjs'].map(name => [name, 'text/javascript; charset=utf-8']),
   ['assets/icon.svg', 'image/svg+xml'],
   ['assets/install-192.png', 'image/png'], ['assets/install-512.png', 'image/png'],
